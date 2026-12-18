@@ -1,1 +1,8 @@
-
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.nouari_abdelkabir.twa",
+        "sha256_cert_fingerprints": ["F1:D2:C5:87:BC:5A:80:D2:C8:00:02:15:B5:DD:49:DB:B2:E6:14:DF:69:0A:45:0C:F4:CB:61:1F:34:72:43:8D"]
+      }
+    }]
