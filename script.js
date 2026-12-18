@@ -4853,3 +4853,8 @@ console.log('✅ تم تفعيل التبديل التلقائي بين وضع �
     console.log('✅ تم تفعيل نظام نسخ النطاق على جميع أزرار النسخ');
 })();
 
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/Maktouba/sw.js');
+  });
+}
