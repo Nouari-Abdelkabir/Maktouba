@@ -18,11 +18,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: تحديث رقم الإصدار تلقائياً
+      - name: تحديث رقم الإصدار تلقائياً لجميع ملفات CSS و JS
         run: |
           VER=$(date +%s)
-          # تحديث رقم الإصدار في جميع ملفات HTML
-          find . -name "*.html" -exec sed -i -E "s/(style\.css|compare\.css|script\.js)(\?v=[0-9]+)?/\1?v=$VER/g" {} +
+          # تحديث أي ملف CSS محلي في أي صفحة HTML (بما فيها مجلد Assanid)
+          find . -name "*.html" -exec sed -i -E 's/(href="[^":]+\.css)(\?v=[0-9]+)?(")/\1?v='"$VER"'\3/g' {} +
+          
+          # تحديث أي ملف JS محلي في أي صفحة HTML (مع استثناء ملفات المصاحف الضخمة Data/)
+          find . -name "*.html" -exec sed -i -E 's/(src="(?!Data\/)[^":]+\.js)(\?v=[0-9]+)?(")/\1?v='"$VER"'\3/g' {} +
+          
           # تحديث رقم الكاش في sw.js تلقائياً
           if [ -f sw.js ]; then
             sed -i -E "s/maktouba-offline-v[0-9a-zA-Z_-]+/maktouba-offline-v$VER/g" sw.js
