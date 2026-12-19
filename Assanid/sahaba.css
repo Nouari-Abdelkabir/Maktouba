@@ -230,3 +230,178 @@ header {
     margin-left: 0 !important;
     order: 99 !important; /* يضمن ظهوره كآخر عنصر في اليسار مهما كان ترتيبه في HTML */
 }
+
+/* ============================================================
+   📱 تنسيق الهواتف والأجهزة اللوحية (جميع الأحجام)
+   ============================================================ */
+
+/* 1. الأجهزة اللوحية والشاشات المتوسطة (أقل من 992px) */
+@media (max-width: 992px) {
+    header {
+        padding: 6px 10px !important;
+        gap: 6px !important;
+    }
+
+    header h1 {
+        font-size: 15px !important;
+        width: 100%;
+        text-align: center;
+    }
+
+    .controls {
+        width: 100% !important;
+        justify-content: flex-start !important;
+        overflow-x: auto !important;
+        flex-wrap: nowrap !important;
+        padding-bottom: 4px !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .controls button, .controls input {
+        flex-shrink: 0 !important;
+        font-size: 13px !important;
+        padding: 6px 10px !important;
+    }
+
+    #nabi-search, .nabi-search {
+        margin-right: 0 !important;
+        width: 140px !important;
+        order: 0 !important;
+    }
+
+    /* تحويل الشريط الجانبي إلى قائمة منزلقة فوق الرسم */
+    #sidebar {
+        position: fixed !important;
+        top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        width: 85% !important;
+        max-width: 340px !important;
+        height: 100dvh !important;
+        z-index: 9999 !important;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.8) !important;
+        transform: translateX(100%) !important; /* مطوية خارج الشاشة افتراضياً */
+        transition: transform 0.35s ease-in-out !important;
+    }
+/* إظهار القائمة عند الضغط على الزر */
+    #sidebar.open {
+        transform: translateX(0) !important;
+    }
+
+    /* تنسيق زر فتح القائمة في الهيدر */
+    #toggleMobileSidebarBtn {
+        display: inline-flex !important;
+        align-items: center;
+        gap: 5px;
+        background: var(--btn-active) !important;
+        color: #ffffff !important;
+        border: none !important;
+        border-radius: 6px !important;
+        padding: 6px 12px !important;
+        font-weight: bold !important;
+        cursor: pointer !important;
+    }
+}
+
+/* إخفاء زر الهاتف في شاشات الكمبيوتر الكبيرة */
+@media (min-width: 993px) {
+    #toggleMobileSidebarBtn {
+        display: none !important;
+    }
+}
+    /* عندما يكون الشريط الجانبي مخفياً أو مغلقاً */
+    #sidebar.collapsed,
+    #sidebar[style*="display: none"],
+    #sidebar.hidden {
+        display: flex !important;
+        transform: translateX(100%) !important;
+        pointer-events: none !important;
+    }
+
+    /* منطقة الرسم تأخذ كامل الشاشة */
+    main, #cy-container {
+        width: 100% !important;
+        height: 100% !important;
+    }
+
+
+/* 2. الهواتف الذكية (أقل من 600px) */
+@media (max-width: 600px) {
+    body {
+        height: 100dvh !important; /* دعم شريط المتصفح الديناميكي في الهواتف */
+    }
+
+    header h1 {
+        font-size: 14px !important;
+    }
+
+    /* تكبير أزرار التحكم لتناسب اللمس */
+    .top-actions .qari-btn {
+        height: 44px !important;
+        font-size: 14px !important;
+    }
+
+    /* ضبط شبكة القارئ والراوي والطريق للشاشات الضيقة */
+    .qari-section {
+        grid-template-columns: 1.1fr 1fr 1.3fr !important;
+        height: auto !important;
+        min-height: 155px !important;
+        gap: 4px !important;
+        padding: 4px 0 !important;
+    }
+
+    .qari-btn {
+        font-size: 13px !important;
+        padding: 4px 2px !important;
+    }
+
+    .rawi-btn {
+        font-size: 12px !important;
+        padding: 6px 2px !important;
+    }
+
+    .wasita-btn {
+        font-size: 11px !important;
+        padding: 4px 2px !important;
+    }
+
+    .tariq-btn {
+        font-size: 11px !important;
+        padding: 4px 2px !important;
+        line-height: 1.2 !important;
+    }
+
+    /* ضبط نوافذ التصدير والإحصائيات المنبثقة للهاتف */
+    .modal-content, [id*="modal"] > div {
+        width: 95% !important;
+        max-width: 95% !important;
+        margin: 10px auto !important;
+        padding: 12px !important;
+    }
+
+    /* ضبط شريط التمرير الزمني في الأسفل */
+    #time-slider-container {
+        width: 92% !important;
+        left: 4% !important;
+        right: 4% !important;
+        bottom: 10px !important;
+        padding: 6px 10px !important;
+    }
+}
+
+/* 3. الهواتف الصغيرة جداً (مثل iPhone SE بعرض 360px) */
+@media (max-width: 380px) {
+    #sidebar {
+        width: 92% !important;
+    }
+
+    .qari-btn { font-size: 12px !important; }
+    .rawi-btn { font-size: 11px !important; }
+    .tariq-btn, .wasita-btn { font-size: 10px !important; }
+}
+
+@media (max-width: 992px) {
+    #time-slider-container {
+        display: none !important;
+    }
+}

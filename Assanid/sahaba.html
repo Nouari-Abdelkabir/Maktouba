@@ -19,6 +19,9 @@
   <header>
     <h1>شجرة أسانيد القراء المتصلة بالنبي ﷺ</h1>
     <div class="controls">
+        <button id="toggleMobileSidebarBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">
+    ☰ القراء والأسانيد
+</button>
       <button id="btn-fit" style="padding: 8px 15px; cursor: pointer; background: #3d8bfd; color: white; border: none; border-radius: 4px;">🔍 عرض الكل</button>
       <button id="btn-go-home" onclick="window.location.href='../index.html'" style="padding: 8px 15px; cursor: pointer; background: #e74c3c; color: white; border: none; border-radius: 4px; margin-right: 10px;">🏠 الرئيسية</button>
       <button id="btn-theme-toggle" style="padding: 8px 15px; cursor: pointer; background: #f39c12; color: white; border: none; border-radius: 4px;">🌙 الوضع </button>
@@ -362,5 +365,38 @@ document.addEventListener("DOMContentLoaded", () => {
     </div>
 </div>
   
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const sidebar = document.getElementById('sidebar');
+    if (!sidebar) return;
+
+    // 1. طي القائمة عند الضغط على زر الإغلاق (✕) الموجود بداخلها
+    const closeBtns = sidebar.querySelectorAll('button');
+    closeBtns.forEach(btn => {
+      if (btn.textContent.includes('✕')) {
+        btn.addEventListener('click', () => sidebar.classList.remove('open'));
+      }
+    });
+
+    // 2. طي القائمة تلقائياً على الهاتف بعد اختيار أي قارئ أو راوٍ أو طريق
+    sidebar.addEventListener('click', (e) => {
+      if (window.innerWidth <= 992) {
+        if (e.target.closest('.qari-btn, .rawi-btn, .tariq-btn, .wasita-btn')) {
+          setTimeout(() => sidebar.classList.remove('open'), 250);
+        }
+      }
+    });
+
+    // 3. طي القائمة عند لمس منطقة الخريطة خارج القائمة
+    document.getElementById('cy-container')?.addEventListener('touchstart', () => {
+      if (window.innerWidth <= 992 && sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+      }
+    });
+  });
+</script>
 </body>
+
+
 </html>
