@@ -4855,6 +4855,26 @@ console.log('✅ تم تفعيل التبديل التلقائي بين وضع �
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/Maktouba/sw.js');
+    navigator.serviceWorker.register('/Maktouba/sw.js').then(reg => {
+      // التحقق من وجود تحديث عند فتح التطبيق
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        newWorker.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            showUpdateNotification();
+          }
+        });
+      });
+    });
   });
+}
+
+function showUpdateNotification() {
+  const banner = document.createElement('div');
+  banner.style.cssText = 'position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#1a1410; color:#e8c67a; border:2px solid #c9a86b; padding:12px 20px; border-radius:15px; z-index:999999; display:flex; align-items:center; gap:12px; box-shadow:0 5px 20px rgba(0,0,0,0.7); font-family:inherit; direction:rtl;';
+  banner.innerHTML = `
+    <span>✨ يتوفر تحديث جديد للمصاحف!</span>
+    <button onclick="window.location.reload()" style="background:#c9a86b; color:#1a1410; border:none; padding:6px 14px; border-radius:8px; font-weight:bold; cursor:pointer;">تحديث الآن</button>
+  `;
+  document.body.appendChild(banner);
 }
