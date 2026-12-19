@@ -1,0 +1,36 @@
+name: Auto Cache Buster
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.css'
+      - '**.js'
+      - '**.html'
+      - '!sw.js'
+
+permissions:
+  contents: write
+
+jobs:
+  update-version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: تحديث رقم الإصدار تلقائياً
+        run: |
+          VER=$(date +%s)
+          # تحديث رقم الإصدار في جميع ملفات HTML
+          find . -name "*.html" -exec sed -i -E "s/(style\.css|compare\.css|script\.js)(\?v=[0-9]+)?/\1?v=$VER/g" {} +
+          # تحديث رقم الكاش في sw.js تلقائياً
+          if [ -f sw.js ]; then
+            sed -i -E "s/maktouba-offline-v[0-9a-zA-Z_-]+/maktouba-offline-v$VER/g" sw.js
+          fi
+
+      - name: حفظ التحديث التلقائي
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git add .
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore: auto-update cache version" && git push)
