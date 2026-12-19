@@ -32,20 +32,29 @@ jobs:
           
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install -D @capacitor/assets
+          
           npx cap init "مصاحف الأصول" "io.github.nouari.maktouba" --web-dir=www
           npx cap add android
           
-          mkdir -p android/app/src/main/res/drawable
-          cp icon-512.png android/app/src/main/res/drawable/ic_launcher.png || true
+          # تجهيز الأيقونة وتوليد جميع مقاسات الأندرويد تلقائياً
+          mkdir -p assets
+          cp icon-512.png assets/icon-only.png
+          cp icon-512.png assets/icon-foreground.png
+          cp icon-512.png assets/splash.png
+          npx capacitor-assets generate --android --iconBackgroundColor '#708742' --splashBackgroundColor '#1a1410'
           
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
+          
+          # إعادة تسمية الملف إلى اسم احترافي
+          cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Massahif_Alossol.apk
 
       - name: رفع ملف الـ APK الكامل إلى قسم Releases
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.0.0-offline
-          name: "تطبيق مصاحف الأصول الملونة (النسخة الكاملة بدون إنترنت)"
-          body: "نسخة أندرويد كاملة تضم جميع الروايات والتفسير مدمجة داخل التطبيق للعمل بدون إنترنت من اللحظة الأولى."
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+          tag_name: v2.1.0-offline
+          name: "تطبيق مصاحف الأصول الملونة v2.1 (بدون إنترنت)"
+          body: "نسخة أندرويد كاملة بأيقونة التطبيق الرسمية وتضم جميع الروايات والتفسير مدمجة للعمل بدون إنترنت."
+          files: android/app/build/outputs/apk/debug/Massahif_Alossol.apk
