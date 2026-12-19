@@ -16,7 +16,6 @@ const urlsToCache = [
   '/Maktouba/Data/symbols.json',
   '/Maktouba/Data/positions.json',
   '/Maktouba/Data/tafsir.js',
-  
   '/Maktouba/Data/mushaf_qalun1.js',
   '/Maktouba/Data/mushaf_qalun2.js',
   '/Maktouba/Data/mushaf_qalun3.js',
