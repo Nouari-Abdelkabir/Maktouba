@@ -1,6 +1,5 @@
 const CACHE_NAME = 'maktouba-offline-v2';
 
-// قائمة بجميع الملفات الأساسية والمصاحف للعمل بدون إنترنت
 const urlsToCache = [
   '/Maktouba/',
   '/Maktouba/index.html',
@@ -17,7 +16,7 @@ const urlsToCache = [
   '/Maktouba/Data/symbols.json',
   '/Maktouba/Data/positions.json',
   '/Maktouba/Data/tafsir.js',
-  // جميع المصاحف والروايات
+  
   '/Maktouba/Data/mushaf_qalun1.js',
   '/Maktouba/Data/mushaf_qalun2.js',
   '/Maktouba/Data/mushaf_qalun3.js',
@@ -49,19 +48,23 @@ const urlsToCache = [
   '/Maktouba/Data/mushaf_ishaq.js'
 ];
 
-// 1. تثبيت وتخزين الملفات في الخلفية بمرونة (حتى لو فشل ملف واحد لا يتوقف الباقي)
+// تثبيت وتحميل المصاحف بالتتابع لضمان عدم فشل أي ملف
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => {
-      return Promise.allSettled(
-        urlsToCache.map(url => cache.add(url).catch(err => console.warn('تعذر تخزين:', url)))
-      );
+    caches.open(CACHE_NAME).then(async cache => {
+      for (const url of urlsToCache) {
+        try {
+          await cache.add(url);
+        } catch (err) {
+          console.warn('تخطي ملف:', url);
+        }
+      }
     })
   );
 });
 
-// 2. تفعيل التحديث الجديد وحذف النسخة القديمة
+// تفعيل التحديث الجديد وحذف النسخة القديمة
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
@@ -76,11 +79,10 @@ self.addEventListener('activate', event => {
   );
 });
 
-// 3. إدارة الطلبات (بدون إنترنت للمصاحف، وبالإنترنت للصوتيات)
+// العمل بدون إنترنت للمصاحف، وبالإنترنت للصوتيات فقط
 self.addEventListener('fetch', event => {
   const url = event.request.url;
 
-  // استثناء ملفات الصوت والبث الخارجي لتعمل بالإنترنت فقط
   if (url.endsWith('.mp3') || url.includes('/listen/') || !url.startsWith(self.location.origin)) {
     return;
   }
@@ -91,7 +93,6 @@ self.addEventListener('fetch', event => {
         return cachedResponse;
       }
       return fetch(event.request).then(networkResponse => {
-        // تخزين أي ملف جديد يفتحه المستخدم تلقائياً (مثل ملفات Data/qiraat/*.json)
         if (networkResponse && networkResponse.status === 200 && event.request.method === 'GET') {
           const responseClone = networkResponse.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
