@@ -1,0 +1,52 @@
+name: Build Full Offline APK
+
+on:
+  workflow_dispatch: # يتيح لك تشغيل البناء يدوياً بضغطة زر متى أردت
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: سحب ملفات المشروع
+        uses: actions/checkout@v4
+
+      - name: تجهيز بيئة Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: تجهيز بيئة Java للأندرويد
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: تجميع ملفات الموقع وتغليفها عبر Capacitor
+        run: |
+          mkdir -p www
+          cp -r index.html style.css compare.css script.js quran.js rules.json colors.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader www/ 2>/dev/null || true
+          
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "مصاحف الأصول" "io.github.nouari.maktouba" --web-dir=www
+          npx cap add android
+          
+          # إضافة أيقونة التطبيق
+          mkdir -p android/app/src/main/res/drawable
+          cp icon-512.png android/app/src/main/res/drawable/ic_launcher.png || true
+          
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: رفع ملف الـ APK الكامل إلى قسم Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.0-offline
+          name: "تطبيق مصاحف الأصول الملونة (النسخة الكاملة بدون إنترنت)"
+          body: "نسخة أندرويد كاملة تضم جميع الروايات والتفسير مدمجة داخل التطبيق للعمل بدون إنترنت من اللحظة الأولى."
+          files: android/app/build/outputs/apk/debug/app-debug.apk
