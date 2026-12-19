@@ -1,7 +1,7 @@
 name: Build Full Offline APK
 
 on:
-  workflow_dispatch: # يتيح لك تشغيل البناء يدوياً بضغطة زر متى أردت
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,11 +19,11 @@ jobs:
         with:
           node-version: '20'
 
-      - name: تجهيز بيئة Java للأندرويد
+      - name: تجهيز بيئة Java 21 للأندرويد
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: تجميع ملفات الموقع وتغليفها عبر Capacitor
         run: |
@@ -35,7 +35,6 @@ jobs:
           npx cap init "مصاحف الأصول" "io.github.nouari.maktouba" --web-dir=www
           npx cap add android
           
-          # إضافة أيقونة التطبيق
           mkdir -p android/app/src/main/res/drawable
           cp icon-512.png android/app/src/main/res/drawable/ic_launcher.png || true
           
