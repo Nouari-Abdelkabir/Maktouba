@@ -8,7 +8,7 @@ const urlsToCache = [
   '/Maktouba/script.js',
   '/Maktouba/quran.js',
   '/Maktouba/rules.json',
-  '/Maktouba/colors.json',
+  
   '/Maktouba/icon-192.png',
   '/Maktouba/icon-512.png',
   '/Maktouba/icon32.png',
