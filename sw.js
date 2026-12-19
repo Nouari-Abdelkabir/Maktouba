@@ -1,5 +1,5 @@
 // قم بتغيير الرقم (v3, v4...) كلما قمت بتحديث كبير
-const CACHE_NAME = 'maktouba-offline-v3';
+const CACHE_NAME = 'maktouba-offline-v1797722351';
 
 const urlsToCache = [
   '/Maktouba/',
