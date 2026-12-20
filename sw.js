@@ -1,45 +1,34 @@
-// قم بتغيير الرقم (v3, v4...) كلما قمت بتحديث كبير
-const CACHE_NAME = 'maktouba-offline-v1797722351';
+const CACHE_NAME = 'maktouba-fast-v1';
 
-const urlsToCache = [
+// تخزين الملفات الأساسية الخفيفة فقط لضمان سرعة فتح التطبيق
+const coreAssets = [
   '/Maktouba/',
   '/Maktouba/index.html',
   '/Maktouba/manifest.json',
   '/Maktouba/style.css',
   '/Maktouba/script.js',
-  '/Maktouba/quran.js',
   '/Maktouba/rules.json',
-   '/Maktouba/icon-192.png',
+  '/Maktouba/icon-192.png',
   '/Maktouba/icon-512.png',
-  '/Maktouba/icon32.png',
-  '/Maktouba/font/nouariabdelkabir.ttf',
-  '/Maktouba/Data/symbols.json',
-  '/Maktouba/Data/positions.json',
-  '/Maktouba/Data/tafsir.js'
+  '/Maktouba/font/nouariabdelkabir.ttf'
 ];
 
+// 1. تثبيت فوري وخفيف جداً
 self.addEventListener('install', event => {
-  self.skipWaiting(); // تفعيل النسخة الجديدة فوراً دون انتظار
+  self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(async cache => {
-      for (const url of urlsToCache) {
-        try {
-          await cache.add(url);
-        } catch (err) {
-          console.warn('تخطي ملف:', url);
-        }
-      }
-    })
+    caches.open(CACHE_NAME).then(cache => cache.addAll(coreAssets))
   );
 });
 
+// 2. حذف التخزين القديم الثقيل فوراً لتحرير ذاكرة الهاتف
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
       return Promise.all(
         cacheNames.map(cacheName => {
           if (cacheName !== CACHE_NAME) {
-            return caches.delete(cacheName); // حذف التخزين القديم نهائياً
+            return caches.delete(cacheName);
           }
         })
       );
@@ -47,36 +36,41 @@ self.addEventListener('activate', event => {
   );
 });
 
+// 3. تخزين ذكي عند الطلب (يخزن الرواية التي يفتحها المستخدم فقط)
 self.addEventListener('fetch', event => {
   const url = event.request.url;
 
+  // استثناء الصوتيات والروابط الخارجية
   if (url.endsWith('.mp3') || url.includes('/listen/') || !url.startsWith(self.location.origin)) {
     return;
   }
 
-  // استراتيجية "الشبكة أولاً" لملفات التصميم والكود (HTML, CSS, JS) لضمان ظهور التحديثات فوراً
+  // الملفات الأساسية: الشبكة أولاً لضمان أحدث تصميم
   if (url.endsWith('.html') || url.endsWith('.css') || url.endsWith('script.js') || url.endsWith('/Maktouba/')) {
     event.respondWith(
       fetch(event.request)
         .then(networkResponse => {
           if (networkResponse && networkResponse.status === 200) {
-            const responseClone = networkResponse.clone();
-            caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
+            const clone = networkResponse.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
           }
           return networkResponse;
         })
-        .catch(() => caches.match(event.request)) // الرجوع للمخزن فقط عند انقطاع الإنترنت
+        .catch(() => caches.match(event.request))
     );
     return;
   }
 
-  // استراتيجية "المخزن أولاً" لملفات المصاحف الكبيرة والخطوط لسرعة الفتح
+  // ملفات المصاحف والتفسير: تُحفظ في الهاتف تلقائياً عند أول فتح لها فقط
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
-      return cachedResponse || fetch(event.request).then(networkResponse => {
+      if (cachedResponse) {
+        return cachedResponse;
+      }
+      return fetch(event.request).then(networkResponse => {
         if (networkResponse && networkResponse.status === 200 && event.request.method === 'GET') {
-          const responseClone = networkResponse.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, responseClone));
+          const clone = networkResponse.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
         }
         return networkResponse;
       });
