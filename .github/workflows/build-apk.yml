@@ -28,7 +28,10 @@ jobs:
       - name: تجميع ملفات الموقع وتغليفها عبر Capacitor
         run: |
           mkdir -p www
-          cp -r index.html style.css compare.css script.js quran.js rules.json colors.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader www/ 2>/dev/null || true
+          cp -r index.html style.css compare.css script.js quran.js rules.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader www/ 2>/dev/null || true
+          
+          # حذف sw.js من النسخة الكاملة حتى لا يحتفظ بالتصميم القديم
+          rm -f www/sw.js
           
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
@@ -50,11 +53,16 @@ jobs:
           
           cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Massahif_Alossol.apk
 
-      - name: تحديث ملف الـ APK في الإصدار الثابت (latest-offline)
+      - name: حذف الملف القديم من الإصدار الثابت لضمان استبداله
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete-asset latest-offline Massahif_Alossol.apk --yes || true
+
+      - name: رفع ملف الـ APK المحدّث إلى الإصدار الثابت
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest-offline
           name: "تطبيق مصاحف الأصول الملونة (أحدث نسخة كاملة بدون إنترنت)"
-          body: "نسخة أندرويد كاملة تضم جميع الروايات والتفسير وشجرة الأسانيد مدمجة للعمل بدون إنترنت."
+          body: "نسخة أندرويد كاملة تضم أحدث التعديلات وجميع الروايات والتفسير مدمجة للعمل بدون إنترنت."
           files: android/app/build/outputs/apk/debug/Massahif_Alossol.apk
-          overwrite_files: true
