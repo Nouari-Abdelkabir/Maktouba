@@ -50,10 +50,11 @@ jobs:
           
           cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Massahif_Alossol.apk
 
-      - name: رفع ملف الـ APK الكامل إلى قسم Releases
+      - name: تحديث ملف الـ APK في الإصدار الثابت (latest-offline)
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.2.0-offline
-          name: "تطبيق مصاحف الأصول الملونة v2.2 (بدون إنترنت)"
-          body: "نسخة أندرويد كاملة بأيقونة التطبيق الرسمية وتضم جميع الروايات والتفسير مدمجة للعمل بدون إنترنت."
+          tag_name: latest-offline
+          name: "تطبيق مصاحف الأصول الملونة (أحدث نسخة كاملة بدون إنترنت)"
+          body: "نسخة أندرويد كاملة تضم جميع الروايات والتفسير وشجرة الأسانيد مدمجة للعمل بدون إنترنت."
           files: android/app/build/outputs/apk/debug/Massahif_Alossol.apk
+          overwrite_files: true
