@@ -1,0 +1,27 @@
+{
+  "name": "مصاحف مكتوبة - القراءات العشر",
+  "short_name": "مصاحف مكتوبة",
+  "description": "مصحف القراءات العشر المتواترة بالرسم العثماني مع الأصول والأسانيد والتفسير",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0F1715",
+  "theme_color": "#0F766E",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/Maktouba/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/Maktouba/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

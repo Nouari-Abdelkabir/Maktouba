@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أصول القراءات - مصاحف مكتوبة</title>
+    <link rel="stylesheet" href="al-usul.css?v=1797759151">
+    <script>
+    (function () {
+        const BREAKPOINT = 768;
+        function checkViewport() {
+            if (window.innerWidth > BREAKPOINT) {
+                const page = location.pathname.split('/').pop();
+                const folder = location.pathname.includes('/Assanid/') ? 'Assanid/' : 'al-usul/';
+                window.location.replace('../../' + folder + page + location.search);
+            }
+        }
+        checkViewport();
+        window.addEventListener('resize', checkViewport);
+    })();
+</script>
+</head>
+<body>
+    <div id="top-page" style="position: absolute; top: 0;"></div>
+    <div id="begin"></div>
+
+    <!-- الشريط العلوي -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <h1> أصول القراءات العشر</h1>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="../index.html">🏠 الرئيسية</a></li>
+                    <li><a href="javascript:void(0)" id="usulThemeBtn" onclick="toggleUsulTheme()">☀️ النهاري</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+        <div class="page-container">
+            <div class="content-wrapper">
+
+                <!-- القائمة الجانبية (تظهر على الحواسيب فقط وتبقى في DOM لسلامة الجافاسكريبت) -->
+                <aside class="bab-list">
+                    <div class="bab-sidebar" id="babSidebar"></div>
+                </aside>
+
+                <!-- الجدول + الملاحظات والاستثناءات -->
+                <section class="table-section">
+                    <!-- قائمة الرواة -->
+                    <div class="rawi-list-wrapper" id="rawiListWrapper"></div>
+
+                    <!-- الجدول -->
+                    <div class="table-wrapper" id="tableWrapper">
+                        <div class="empty-state">📭 اختر باباً من القائمة لعرض البيانات</div>
+                    </div>
+
+                    <!-- الملاحظات والاستثناءات -->
+                    <div class="bottom-section">
+                        <div id="generalNotes" class="notes-section" style="display:none;">
+                            <h3>📌 ملاحظات</h3>
+                            <div id="notesContainer"></div>
+                        </div>
+
+                        <div id="exceptionsSection" class="exceptions-section" style="display:none;">
+                            <h3>⚠️ استثناءات</h3>
+                            <div id="exceptionsContainer"></div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- شريط الأزرار السفلي -->
+    <div class="action-bar">
+        <div class="bab-dropdown-wrapper bottom-bab-picker">
+            <button type="button" class="bab-dropdown-btn" onclick="toggleBabDropdown()">
+                <span id="selectedBabName">📚 اختر باباً</span>
+                <span>▲</span>
+            </button>
+            <div class="bab-dropdown-content" id="babDropdownContent"></div>
+        </div>
+
+        <button id="copyTableBtn" class="action-btn" onclick="copyTable()" title="نسخ الجدول">📋</button>
+        <button id="printTableBtn" class="action-btn" onclick="printTable()" title="طباعة الجدول">🖨️</button>
+        <button class="action-btn" onclick="window.scrollTo({top:0,behavior:'smooth'}); document.documentElement.scrollTop=0; document.body.scrollTop=0;" title="العودة إلى الأعلى">⬆️</button>
+        <button class="action-btn" onclick="window.location.reload();" title="إعادة تحميل الصفحة">🔄</button>
+    </div>
+
+    <script src="al-usul.js?v=1797759151"></script>
+</body>
+</html>

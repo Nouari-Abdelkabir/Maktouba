@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>إحصائيات شجرة السند</title>
+  <link rel="stylesheet" href="stats.css?v=1797759151">
+</head>
+<body>
+
+ <header>
+  <h1>📊 إحصائيات شجرة السند</h1>
+  <div style="display: flex; gap: 10px; align-items: center;">
+    <button id="btn-theme" style="padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); cursor: pointer; font-family: inherit;">☀️ الوضع النهاري</button>
+    <button id="btn-back" style="padding: 8px 14px; border-radius: 6px; border: 1px solid var(--border); background: var(--accent); color: #fff; cursor: pointer; font-family: inherit;">↩ العودة إلى الشجرة</button>
+  </div>
+</header>
+
+  <main>
+    <div id="stats-container">
+      <!-- سيتم ملء البطاقات هنا بواسطة JavaScript -->
+      <div class="loading">جاري تحميل الإحصائيات...</div>
+    </div>
+  </main>
+
+  <!-- ملف البيانات (نفس الملف المستخدم في الشجرة الثالثة) -->
+  <script src="../shajara3_data.js?v=1797759151"></script>
+  <!-- ملف الإحصائيات -->
+   <script src="stats.js?v=1797759151"></script>  <!-- 🌟 أضف هذا السطر -->
+</body>
+</html>

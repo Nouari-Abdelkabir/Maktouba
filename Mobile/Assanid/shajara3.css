@@ -1,0 +1,162 @@
+
+/* تعريف الخط */
+
+@font-face {
+    font-family: 'NouariAbdelkabir';
+    /* 🌟 لاحظ الأسماء: N كبيرة في woff2، و n صغيرة في ttf */
+    src: url('font/NouariAbdelkabir.woff2') format('woff2'),
+         url('font/nouariabdelkabir.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+body, button, input {
+    font-family: 'NouariAbdelkabir', "Segoe UI", Tahoma, sans-serif !important;
+}
+
+
+:root {
+  --bg: #0f1720;
+  --panel: #16212c;
+  --text: #e8eef5;
+  --border: #24313f;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow: hidden;
+}
+
+header {
+  padding: 12px 20px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header h1 { font-size: 18px; margin: 0; }
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: row;
+  min-height: 0;
+}
+
+#sidebar {
+  width: 200px;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 10px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: width 0.3s ease, padding 0.3s ease; /* 🌟 أضف هذا السطر */
+}
+
+.qari-btn {
+  padding: 12px 10px;
+  background: #1a2735;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: right;
+  font-size: 14px;
+  transition: 0.2s;
+}
+
+.qari-btn:hover { background: #2a3a4c; }
+.qari-btn.active { background: #3d8bfd; border-color: #3d8bfd; font-weight: bold; }
+
+#cy-container {
+  flex: 1;
+  position: relative;
+}
+
+#cy {
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 30% 20%, #1a2735 0%, #0f1720 70%);
+}
+
+/* تنسيق الشريط الجانبي */
+#sidebar {
+    width: 250px;
+    background: var(--panel);
+    border-left: 1px solid var(--border);
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* مسافة بين كل قارئ والقارئ الذي يليه */
+    transition: width 0.3s ease, padding 0.3s ease; /* 🌟 أضف هذا السطر */
+  }
+
+/* حاوية القارئ ورواته */
+.qari-section {
+    display: flex;
+    flex-direction: row; /* الزر على اليمين والرواة على اليسار */
+    gap: 10px;
+    align-items: stretch; /* لجعل زر القارئ يأخذ ارتفاع الرواة */
+}
+
+/* زر القارئ */
+.qari-btn {
+    flex: 1; /* يأخذ نصف المساحة */
+    padding: 12px 10px;
+    background: #1a2735;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    font-size: 14px;
+    transition: 0.2s;
+    display: flex;
+    align-items: center; /* محاذاة النص عمودياً */
+}
+
+.qari-btn:hover { background: #2a3a4c; }
+.qari-btn.active { background: #3d8bfd; border-color: #3d8bfd; font-weight: bold; }
+
+/* حاوية الرواة */
+.rawi-group {
+    display: flex;
+    flex-direction: column; /* الرواة فوق بعضهم البعض */
+    gap: 5px;
+    flex: 1; /* يأخذ نصف المساحة */
+    justify-content: center; /* توسيط الرواة عمودياً */
+}
+
+/* زر الراوي */
+.rawi-btn {
+    padding: 6px 10px;
+    background: #24313f;
+    color: #8fa3b8;
+    border: 1px solid #1a2735;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    text-align: center;
+    flex: 1; /* لكي يتوزعا بالتساوي في الارتفاع */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.rawi-btn:hover { background: #2a3a4c; color: white; }
+.rawi-btn.active { background: #1abc9c; color: white; border-color: #1abc9c; }

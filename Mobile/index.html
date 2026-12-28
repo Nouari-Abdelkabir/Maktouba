@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=2.0">
+    <title>مصاحف مكتوبة | النسخة العصرية</title>
+    <link rel="icon" href="favicon.ico">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="app.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0F766E">
+    <link rel="apple-touch-icon" href="../image/icon-192.png">
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/Maktouba/sw.js').catch(() => {});
+            });
+        }
+    </script>
+
+
+    <script>
+        (function () {
+            const BREAKPOINT = 768;
+            function checkViewport() {
+                if (window.innerWidth > BREAKPOINT) {
+                    window.location.replace('../index.html');
+                }
+            }
+            checkViewport();
+            window.addEventListener('resize', checkViewport);
+        })();
+    </script>
+</head>
+<body class="theme-paper">
+
+        <!-- 1. الشريط العلوي الزجاجي -->
+    <header class="top-bar" id="topBar">
+        <span class="top-surah" id="surahDisplay">سُورَةُ الفَاتِحَةِ</span>
+        <button class="rawi-badge" id="rawiBadge" onclick="App.openSheet('sheetReaders')">📖 ورش (توسط البدل)</button>
+        <span class="top-juz" id="juzDisplay">الجزء ١</span>
+    </header>
+
+
+    <!-- 2. منطقة القراءة الغامرة -->
+    <main class="reader-container" id="readerArea">
+        <div class="page-sheet" id="pageContent">
+            <div style="text-align:center; padding:60px 20px; opacity:0.7;">⏳ جاري تحميل المصحف الشريف...</div>
+        </div>
+    </main>
+
+    <!-- 3. الشريط السفلي العائم -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-item" onclick="App.openSheet('sheetReaders')">
+            <span class="nav-icon">📚</span>
+            <span>الروايات</span>
+        </button>
+        <button class="nav-item" onclick="App.openSheet('sheetIndex')">
+            <span class="nav-icon">📑</span>
+            <span>الفهرس</span>
+        </button>
+
+        <div class="page-switcher">
+            <button id="prevPageBtn" title="الصفحة السابقة">▶</button>
+            <input type="text" inputmode="numeric" pattern="[0-9]*" id="pageInput" value="1" aria-label="رقم الصفحة">
+            <button id="nextPageBtn" title="الصفحة التالية">◀</button>
+        </div>
+
+        <button class="nav-item" onclick="App.openSheet('sheetStudy')">
+            <span class="nav-icon">💡</span>
+            <span>النظائر</span>
+        </button>
+        <button class="nav-item" onclick="App.openSheet('sheetSettings')">
+            <span class="nav-icon">⚙️</span>
+            <span>إعدادات</span>
+        </button>
+    </nav>
+
+    <!-- خلفية معتمة -->
+    <div class="backdrop" id="backdrop" onclick="App.closeSheets()"></div>
+
+    <!-- نافذة 1: القراء والروايات -->
+    <section class="bottom-sheet" id="sheetReaders">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>📚 القراء العشرة والروايات</h3>
+            <button class="close-sheet-btn" onclick="App.closeSheets()">✕</button>
+        </div>
+        <div class="sheet-body">
+            <input type="text" class="search-field" id="rawiSearchInput" placeholder="🔍 ابحث عن راوٍ (ورش، قالون، حفص، السوسي...)">
+            <div id="readersContainer"></div>
+        </div>
+    </section>
+
+    <!-- نافذة 2: الفهرس والبحث -->
+       <section class="bottom-sheet" id="sheetIndex">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>📑 الفهرس</h3>
+            <button class="close-sheet-btn" onclick="App.closeSheets()">✕</button>
+        </div>
+        <div class="sheet-body">
+            <div class="tabs-row">
+                <button class="tab-btn active" data-target="paneSurahs">السور (114)</button>
+                <button class="tab-btn" data-target="paneJuz">الأجزاء (30)</button>
+                <button type="button" class="tab-btn" data-target="paneHizb">الأحزاب (60)</button>
+            </div>
+            <div style="position: relative; margin-bottom: 10px;">
+                <input type="text" class="search-field" id="indexFilterInput" placeholder="🔍 ابحث باسم السورة أو رقمها أو الجزء أو الحزب..." style="margin-bottom: 0; padding-left: 34px;">
+                <button type="button" id="clearIndexFilterBtn" onclick="App.clearIndexFilter()" style="display: none; position: absolute; left: 10px; top: 50%; transform: translateY(-50%); background: rgba(217,83,0,0.12); border: none; border-radius: 50%; width: 22px; height: 22px; color: #D95300; font-weight: bold; font-size: 0.8rem; cursor: pointer; align-items: center; justify-content: center;" title="مسح البحث">✕</button>
+            </div>
+
+            <div id="paneSurahs" class="tab-pane"></div>
+            <div id="paneJuz" class="tab-pane" style="display:none;"></div>
+            <div id="paneHizb" class="tab-pane" style="display:none;"></div>
+        </div>
+    </section>
+
+
+    <!-- نافذة 3: الدراسة العلمية (أوجه القراءة + التفسير + دليل الألوان) -->
+    <section class="bottom-sheet" id="sheetStudy">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>💡 أوجه الرواية والتفسير</h3>
+            <button class="close-sheet-btn" onclick="App.closeSheets()">✕</button>
+        </div>
+        <div class="sheet-body">
+            <div class="tabs-row">
+                <button class="tab-btn active" data-target="paneAlt">أوجه الرواية</button>
+                <button class="tab-btn" data-target="paneTafsir">تفسير السعدي</button>
+                <button class="tab-btn" data-target="paneColors">دليل الألوان</button>
+            </div>
+            <div id="paneAlt" class="tab-pane"></div>
+            <div id="paneTafsir" class="tab-pane" style="display:none;">
+                <p style="text-align:center; opacity:0.7;">📌 اضغط على أي اية في الصفحة لعرض تفسيرها هنا.</p>
+            </div>
+            <div id="paneColors" class="tab-pane" style="display:none;"></div>
+        </div>
+    </section>
+
+    <!-- نافذة 4: المظهر والأدوات -->
+    <section class="bottom-sheet" id="sheetSettings">
+        <div class="sheet-handle"></div>
+        <div class="sheet-header">
+            <h3>⚙️ الإعدادات </h3>
+            <button class="close-sheet-btn" onclick="App.closeSheets()">✕</button>
+        </div>
+        <div class="sheet-body">
+            <p style="font-size:0.85rem; margin-bottom:8px; opacity:0.8;">🎨 وضع القراءة:</p>
+            <div class="theme-grid">
+                <button class="theme-choice" style="background:#FBF8F1; color:#1A1A1A;" onclick="App.setTheme('paper')">📜ورقي</button>
+                <button class="theme-choice" style="background:#FFFFFF; color:#000000;" onclick="App.setTheme('light')">☀️نهاري</button>
+                <button class="theme-choice" style="background:#0B1318; color:#7AE2CF;" onclick="App.setTheme('dark')">🌙ليلي</button>
+            </div>
+
+            <p style="font-size:0.85rem; margin-bottom:8px; opacity:0.8;">🔠 حجم الخط:</p>
+            <div style="display:flex; gap:8px; margin-bottom:14px;">
+                <button type="button" class="tool-btn" style="flex:1;" onclick="App.changeFont(-0.15)"> تصغير</button>
+                <button type="button" class="tool-btn" style="flex:1; color:var(--accent-primary); font-weight:bold;" onclick="App.changeFont(0)"> عادي</button>
+                <button type="button" class="tool-btn" style="flex:1;" onclick="App.changeFont(0.15)"> تكبير</button>
+            </div>
+            <!-- قسم القراءة الذاتية (التمرير التلقائي) -->
+            <div style="margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border-color);">
+                <div style="font-size: 0.85rem; font-weight: bold; color: var(--accent-primary); margin-bottom: 8px;">
+                    📜 القراءة الذاتية 
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px;">
+                    <button type="button" class="tool-btn" id="autoScrollStartBtn" onclick="AutoReader.start()" style="flex: 2; background: var(--accent-primary); color: #fff; font-weight: bold;">
+                        ▶ ابدأ القراءة
+                    </button>
+                    <select id="autoScrollSpeed" class="search-field" style="flex: 1; margin-bottom: 0; padding: 9px 6px; text-align: center; font-size: 0.82rem;">
+                        <option value="0.2">بطيئة جداً</option>
+                        <option value="0.45">بطيئة</option>
+                        <option value="0.6" selected>تلقائية</option>
+                        <option value="1.1">متوسطة</option>
+                        <option value="1.6">سريعة</option>
+                        <option value="2.2">سريعة جداً</option>
+                    </select>
+                </div>
+            </div>
+            <!-- قسم حفظ واسترجاع مواضع القراءة المتعددة -->
+                            <!-- قسم قابل للطي للفواصل ومواضع الطلاب -->
+            <details id="bookmarksDetails" style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-color);">
+                <summary style="font-size: 0.85rem; font-weight: bold; color: var(--accent-primary); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;">
+                    <span>🔖 الفواصل ومواضع الطلاب <span id="bookmarksCountBadge" style="opacity:0.75;">(0)</span></span>
+                    <span style="font-size: 0.75rem; opacity: 0.7;">▼</span>
+                </summary>
+                <div style="margin-top: 8px;">
+                    <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                        <input type="text" id="bookmarkLabelInput" class="search-field" placeholder="اسم الطالب أو الفاصل..." style="margin-bottom: 0; flex: 1; font-size: 0.82rem; padding: 7px 10px;">
+                        <button type="button" class="tool-btn" onclick="App.saveBookmark()" style="background: var(--accent-primary); color: #fff; font-weight: bold; padding: 7px 12px; white-space: nowrap;">
+                            + حفظ
+                        </button>
+                    </div>
+                    <div id="bookmarksListContainer" style="max-height: 140px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;"></div>
+                </div>
+            </details>
+
+
+            <p style="font-size:0.85rem; margin-bottom:8px; opacity:0.8;">🛠️ الأدوات :</p>
+            <div class="tools-grid">
+                <button class="tool-btn" onclick="App.startCompareMode()">⚖️ مقارنة روايتين</button>
+                <button type="button" class="tool-btn" id="btnToggleHifz" onclick="App.toggleHifzMode()">🧠 وضع الحفظ</button>
+                <button type="button" class="tool-btn" onclick="App.openCopyModal()">📋 نسخ احترافي </button>
+                <button type="button" class="tool-btn" onclick="App.openSearchModal()">🔍 بحث في المصحف</button>
+
+
+            </div>
+
+            <p style="font-size:0.85rem; margin:16px 0 8px; opacity:0.8;">🏛️ أقسام المشروع:</p>
+            <div class="tools-grid">
+                <a href="Assanid/sahaba.html" class="tool-btn">✨ الأسانيد والطرق</a>
+                <a href="al-usul/al-usul.html" class="tool-btn">✨ الأصول</a>
+                <a href="../compare/compare.html" class="tool-btn">⚖️ مقارنة الأصول</a>
+                <a href="../listen/listen.html" class="tool-btn">🎧 استمع للقراءات</a>
+                <a href="../stats/stats.html" class="tool-btn">📊 إحصاءات الملونة</a>
+                <a href="../tahrirat/tahrirat.html" class="tool-btn">📕 جمع القراءات العشر</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="app.js"></script>
+
+
+    <!-- نافذة البحث السريع في المصحف -->
+    <div class="bottom-sheet" id="sheetSearch" ontouchstart="event.stopPropagation()" onclick="event.stopPropagation()" style="z-index: 500;">
+        <div class="sheet-handle"></div>
+        <div style="font-weight: bold; font-size: 1rem; color: var(--accent-primary); margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+            <span>🔍 البحث في ايات المصحف</span>
+            <button type="button" onclick="App.closeSheets()" style="background:none; border:none; font-size:1.1rem; cursor:pointer; color:var(--text-main);">✕</button>
+        </div>
+
+        <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+            <input type="search" id="mushafSearchInput" oninput="App.performMushafSearch(this.value)" placeholder="اكتب كلمة أو جزءاً من اية..." style="flex: 1; padding: 9px 12px; border-radius: 12px; border: 1.5px solid var(--accent-primary); background: var(--bg-card); color: var(--text-main); font-family: inherit; font-size: 0.92rem;">
+        </div>
+
+        <div id="searchResultsCount" style="font-size: 0.78rem; color: var(--accent-primary); margin-bottom: 6px; font-weight: bold;"></div>
+
+        <div id="searchResultsList" style="max-height: 50vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;">
+            <div style="text-align: center; font-size: 0.82rem; opacity: 0.65; padding: 16px;">اكتب كلمتين أو أكثر للبحث الفوري في الرواية الحالية...</div>
+        </div>
+    </div>
+
+    <!-- شريط التحكم العائم القابل للسحب لوضع الحفظ -->
+    <div id="hifzControlBar" style="display: none; position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%); z-index: 350; background: var(--bg-sheet); border: 1.5px solid var(--accent-primary); border-radius: 24px; padding: 4px 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.25); gap: 6px; align-items: center; white-space: nowrap; touch-action: none;">
+        <span id="hifzDragHandle" title="اسحب لتحريك الشريط" style="cursor: grab; opacity: 0.65; font-size: 0.9rem; padding: 0 4px; user-select: none;">⋮⋮</span>
+        <button type="button" onclick="App.revealNextHifzAyah()" style="background: var(--accent-primary); color: #fff; border: none; border-radius: 18px; padding: 4px 10px; font-family: inherit; font-weight: bold; font-size: 0.78rem; cursor: pointer;">
+            👁️ الاية التالية
+        </button>
+        <button type="button" onclick="App.hideAllHifzAyahs()" class="tool-btn" style="padding: 3px 8px; border-radius: 18px; font-size: 0.74rem;">
+            🙈 إخفاء الكل
+        </button>
+        <button type="button" onclick="event.stopPropagation(); App.toggleHifzMode();" style="background: rgba(217,83,0,0.12); border: none; border-radius: 50%; width: 26px; height: 26px; color: #D95300; font-weight: bold; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;" title="إنهاء وضع الحفظ">
+            ✕
+        </button>
+
+    </div>
+
+
+
+    <!-- رسالة تنبيه تدوير الهاتف لوضع المقارنة -->
+<div id="rotatePhoneOverlay" class="rotate-phone-overlay">
+    <div class="rotate-phone-icon">📱</div>
+    <div style="font-size: 1.15rem; font-weight: bold; color: #F59E0B;">
+        يرجى تدوير الهاتف أفقياً
+    </div>
+    <div style="font-size: 0.9rem; opacity: 0.85; max-width: 280px; line-height: 1.6;">
+        للحصول على شاشين متوازيين ومتطابقين للمقارنة بين الروايتين بوضوح، أدر الشاشة بالعرض أو فعّل التدوير التلقائي.
+    </div>
+    <button type="button" onclick="App.exitCompareMode()" style="margin-top: 8px; background: #D95300; color: #fff; border: none; padding: 8px 20px; border-radius: 20px; font-family: inherit; font-weight: bold; cursor: pointer;">
+        ✕ إلغاء المقارنة
+    </button>
+</div>
+<!-- نافذة النسخ الاحترافي إلى الوورد مع الألوان والإطارات -->
+<div class="bottom-sheet" id="sheetCopy" style="z-index: 500;">
+    <div class="sheet-handle"></div>
+    <div style="font-weight: bold; font-size: 1rem; color: var(--accent-primary); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
+        <span>📋 خيارات النسخ المتقدم</span>
+        <button type="button" onclick="App.closeSheets()" style="background:none; border:none; font-size:1.1rem; cursor:pointer; color:var(--text-main);">✕</button>
+    </div>
+
+    <!-- اختيار نطاق النسخ -->
+    <div style="display: flex; gap: 6px; margin-bottom: 12px;">
+        <button type="button" class="tool-btn copy-scope-btn active" data-scope="page" onclick="App.setCopyScope('page', this)" style="flex:1; font-size:0.82rem;">📄 صفحة </button>
+        <button type="button" class="tool-btn copy-scope-btn" data-scope="surah" onclick="App.setCopyScope('surah', this)" style="flex:1; font-size:0.82rem;">📖 سورة </button>
+        <button type="button" class="tool-btn copy-scope-btn" data-scope="range" onclick="App.setCopyScope('range', this)" style="flex:1; font-size:0.82rem;">🔢 من اية إلى اية</button>
+    </div>
+
+    <!-- حقول تحديد النطاق (تظهر فقط عند اختيار "من اية إلى اية") -->
+        <!-- حقول تحديد النطاق (بالايات أو بالصفحات بدون حد أقصى) -->
+    <div id="copyRangeFields" ontouchstart="event.stopPropagation()" onclick="event.stopPropagation()" style="display: none; background: var(--bg-card); padding: 10px; border-radius: 12px; margin-bottom: 12px; border: 1px solid var(--border-color);">
+        <!-- التبديل بين نطاق الايات أو الصفحات -->
+        <div style="display: flex; gap: 6px; margin-bottom: 10px;">
+            <label style="flex:1; font-size:0.8rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="radio" name="rangeType" value="ayahs" checked onchange="App.toggleRangeType('ayahs')"> 🔢 بالايات
+            </label>
+            <label style="flex:1; font-size:0.8rem; display:flex; align-items:center; gap:5px; cursor:pointer;">
+                <input type="radio" name="rangeType" value="pages" onchange="App.toggleRangeType('pages')"> 📄 بالصفحات
+            </label>
+        </div>
+
+        <!-- نطاق الايات -->
+        <div id="rangeByAyahsBox">
+            <div style="margin-bottom: 8px;">
+                <label style="font-size: 0.78rem; display: block; margin-bottom: 4px;">اختر السورة:</label>
+                <select id="copySurahSelect" onchange="App.onCopySurahChange()" class="search-field" style="margin-bottom: 0; padding: 6px 10px; font-size: 0.85rem;"></select>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.78rem; display: block; margin-bottom: 4px;">من الاية:</label>
+                    <input type="number" id="copyFromAyah" inputmode="numeric" min="1" max="286" value="1" onclick="this.focus(); this.select();" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-sheet); color:var(--text-main); text-align:center; font-size:0.95rem;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="font-size: 0.78rem; display: block; margin-bottom: 4px;">إلى الاية:</label>
+                    <input type="number" id="copyToAyah" inputmode="numeric" min="1" max="286" value="10" onclick="this.focus(); this.select();" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-sheet); color:var(--text-main); text-align:center; font-size:0.95rem;">
+                </div>
+            </div>
+        </div>
+
+        <!-- نطاق الصفحات (من صفحة إلى صفحة بلا حد أقصى) -->
+        <div id="rangeByPagesBox" style="display: none;">
+            <div style="display: flex; gap: 8px;">
+                <div style="flex: 1;">
+                    <label style="font-size: 0.78rem; display: block; margin-bottom: 4px;">من الصفحة:</label>
+                    <input type="number" id="copyFromPage" inputmode="numeric" min="1" max="604" value="1" onclick="this.focus(); this.select();" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-sheet); color:var(--text-main); text-align:center; font-size:0.95rem;">
+                </div>
+                <div style="flex: 1;">
+                    <label style="font-size: 0.78rem; display: block; margin-bottom: 4px;">إلى الصفحة:</label>
+                    <input type="number" id="copyToPage" inputmode="numeric" min="1" max="604" value="5" onclick="this.focus(); this.select();" style="width:100%; padding:8px; border-radius:8px; border:1px solid var(--border-color); background:var(--bg-sheet); color:var(--text-main); text-align:center; font-size:0.95rem;">
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- خيارات التنسيق -->
+    <div style="display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; font-size: 0.84rem;">
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="copyIncludeColors" checked> تضمين ألوان الرموز والأحكام التجويدية
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="checkbox" id="copyIncludeFrames" checked> تضمين إطارات السور والزخارف والصور
+        </label>
+    </div>
+
+    <!-- أزرار التنفيذ -->
+    <div style="display: flex; gap: 8px;">
+        <button type="button" id="btnCopyWord" onclick="App.executeRichCopy(true)" style="flex: 2; background: #1E40AF; color: #FFFFFF; border: none; border-radius: 12px; padding: 11px; font-family: inherit; font-weight: bold; font-size: 0.9rem; cursor: pointer;">
+            📘 النسخ إلى الوورد 
+        </button>
+        <button type="button" onclick="App.executeRichCopy(false)" class="tool-btn" style="flex: 1; font-size: 0.82rem; font-weight: bold;">
+            📝 نص عادي
+        </button>
+    </div>
+
+    <!-- رسالة إرشادية للصق الخاص في الوورد -->
+    <div id="copyStatusTip" style="margin-top: 10px; font-size: 0.78rem; color: var(--accent-primary); background: var(--bg-card); padding: 8px 10px; border-radius: 10px; display: none; line-height: 1.5;"></div>
+</div>
+
+
+</body>
+</html>
