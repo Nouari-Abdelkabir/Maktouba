@@ -1559,6 +1559,46 @@ closeSheets();
             });
 
         }
+        // تفعيل الزر العائم القابل للسحب للخروج من وضع المقارنة
+        const exitCompareFab = document.getElementById('exitCompareFab');
+        if (exitCompareFab) {
+            let isDraggingFab = false;
+            let fabMoved = false;
+            let fabOffsetX = 0;
+            let fabOffsetY = 0;
+
+            exitCompareFab.addEventListener('pointerdown', e => {
+                isDraggingFab = true;
+                fabMoved = false;
+                const rect = exitCompareFab.getBoundingClientRect();
+                fabOffsetX = e.clientX - rect.left;
+                fabOffsetY = e.clientY - rect.top;
+                exitCompareFab.setPointerCapture(e.pointerId);
+            });
+
+            exitCompareFab.addEventListener('pointermove', e => {
+                if (!isDraggingFab) return;
+                fabMoved = true;
+                const maxX = window.innerWidth - exitCompareFab.offsetWidth - 4;
+                const maxY = window.innerHeight - exitCompareFab.offsetHeight - 4;
+                const nextX = Math.max(4, Math.min(maxX, e.clientX - fabOffsetX));
+                const nextY = Math.max(4, Math.min(maxY, e.clientY - fabOffsetY));
+                exitCompareFab.style.left = nextX + 'px';
+                exitCompareFab.style.top = nextY + 'px';
+            });
+
+            exitCompareFab.addEventListener('pointerup', e => {
+                if (!isDraggingFab) return;
+                isDraggingFab = false;
+                exitCompareFab.releasePointerCapture(e.pointerId);
+                if (!fabMoved) {
+                    // نقرة سريعة: الخروج من وضع المقارنة والعودة للوضع العادي
+                    state.compareMode = false;
+                    document.body.classList.remove('compare-active');
+                    renderCurrentView();
+                }
+            });
+        }
     }
 
 
