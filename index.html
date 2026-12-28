@@ -9,18 +9,18 @@
 
     <title>مصاحف الأصول الملونة</title>
     <link rel="stylesheet" href="style.css?v=3.0">
-<script>
-    (function () {
-        const BREAKPOINT = 768;
-        function checkViewport() {
-            if (window.innerWidth <= BREAKPOINT) {
-                window.location.replace('Mobile/index.html');
+    <script>
+        (function () {
+            function checkViewport() {
+                const isMobileOrRotated = window.innerWidth <= 768 || window.innerHeight <= 520;
+                if (isMobileOrRotated) {
+                    window.location.replace('Mobile/index.html');
+                }
             }
-        }
-        checkViewport();
-        window.addEventListener('resize', checkViewport);
-    })();
-</script>
+            checkViewport();
+            window.addEventListener('resize', checkViewport);
+        })();
+    </script>
 </head>
 <body>
     <div class="app">
@@ -436,6 +436,6 @@
         </div>
         <div id="altBottomList"></div>
     </div>
-    <script src="script.js?v=1798467699"></script>
+    <script src="script.js"></script>
 </body>
 </html>
