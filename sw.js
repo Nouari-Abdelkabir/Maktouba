@@ -1,6 +1,6 @@
-const CACHE_NAME = 'maktouba-fast-v1';
+const CACHE_NAME = 'maktouba-fast-v2';
 
-// تخزين الملفات الأساسية الخفيفة فقط لضمان سرعة فتح التطبيق
+// تخزين الملفات الأساسية للنسختين (الحاسوب والهاتف)
 const coreAssets = [
   '/Maktouba/',
   '/Maktouba/index.html',
@@ -10,18 +10,31 @@ const coreAssets = [
   '/Maktouba/rules.json',
   '/Maktouba/icon-192.png',
   '/Maktouba/icon-512.png',
-  '/Maktouba/font/nouariabdelkabir.ttf'
+  '/Maktouba/font/nouariabdelkabir.ttf',
+  '/Maktouba/font/nouariabdelkabir.woff2',
+  // ملفات نسخة الهاتف Mobile
+  '/Maktouba/Mobile/',
+  '/Maktouba/Mobile/index.html',
+  '/Maktouba/Mobile/manifest.json',
+  '/Maktouba/Mobile/app.css',
+  '/Maktouba/Mobile/app.js',
+  '/Maktouba/Mobile/covers/cover_yellow.jpg',
+  '/Maktouba/Mobile/covers/cover_blue.jpg'
 ];
 
 // 1. تثبيت فوري وخفيف جداً
 self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then(cache => cache.addAll(coreAssets))
+    caches.open(CACHE_NAME).then(cache => {
+      return Promise.allSettled(
+        coreAssets.map(url => cache.add(url).catch(() => {}))
+      );
+    })
   );
 });
 
-// 2. حذف التخزين القديم الثقيل فوراً لتحرير ذاكرة الهاتف
+// 2. حذف التخزين القديم فوراً لتحرير ذاكرة الهاتف
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
@@ -45,8 +58,8 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // الملفات الأساسية: الشبكة أولاً لضمان أحدث تصميم
-  if (url.endsWith('.html') || url.endsWith('.css') || url.endsWith('script.js') || url.endsWith('/Maktouba/')) {
+  // الملفات الأساسية: الشبكة أولاً لضمان أحدث تصميم وتحديثات فورية
+  if (url.endsWith('.html') || url.endsWith('.css') || url.endsWith('script.js') || url.endsWith('app.js') || url.endsWith('/Maktouba/') || url.endsWith('/Mobile/')) {
     event.respondWith(
       fetch(event.request)
         .then(networkResponse => {
@@ -61,7 +74,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // ملفات المصاحف والتفسير: تُحفظ في الهاتف تلقائياً عند أول فتح لها فقط
+  // ملفات المصاحف والأصول والأسانيد والتفسير: تُحفظ في الهاتف تلقائياً عند أول فتح لها
   event.respondWith(
     caches.match(event.request).then(cachedResponse => {
       if (cachedResponse) {
