@@ -6,7 +6,7 @@
     <title>مصاحف الأصول الملونة</title>
     <link rel="icon" href="favicon.ico">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="app.css?v=1798475729">
+    <link rel="stylesheet" href="app.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0F766E">
     <link rel="apple-touch-icon" href="../image/icon-192.png">
@@ -220,10 +220,25 @@
                 <a href="../stats/stats.html" class="tool-btn">📊إحصاءات الملونة</a>
                 <a href="../tahrirat/tahrirat.html" class="tool-btn">📕جمع القراءات</a>
             </div>
+            <!-- قسم تحميل تطبيق الأندرويد -->
+            <div class="apk-download-box">
+                <button type="button" class="apk-download-toggle" onclick="const body=this.nextElementSibling; const open=body.style.display==='flex'; body.style.display=open?'none':'flex'; this.querySelector('.apk-arrow').textContent=open?'▼':'▲';">
+                    <span>📱 تحميل تطبيق الأندرويد (APK)</span>
+                    <span class="apk-arrow">▼</span>
+                </button>
+                <div class="apk-download-list" style="display: none;">
+                    <a href="https://github.com/Nouari-Abdelkabir/Maktouba/releases/download/latest-offline/Massahif_Alossol.apk" class="apk-btn apk-btn-offline" download>
+                        <span>📥نسخة كاملة: محلي</span>
+                    </a>
+                    <a href="https://github.com/Nouari-Abdelkabir/Maktouba/releases/download/v1.0.0/Massahif_Alossol.apk"  class="apk-btn apk-btn-online" download>
+                        <span>🌐نسخة خفيفة:خارجي</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </section>
 
-    <script src="app.js?v=1798475729"></script>
+    <script src="app.js"></script>
 
 
     <!-- نافذة البحث السريع في المصحف -->
