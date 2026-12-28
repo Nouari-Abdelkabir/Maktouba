@@ -28,8 +28,7 @@ jobs:
       - name: تجميع ملفات الموقع وتغليفها عبر Capacitor
         run: |
           mkdir -p www
-          cp -r index.html style.css compare.css script.js quran.js rules.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader www/ 2>/dev/null || true
-          
+          cp -r index.html style.css compare.css script.js quran.js rules.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader Mobile www/           
           # حذف sw.js من النسخة الكاملة حتى لا يحتفظ بالتصميم القديم
           rm -f www/sw.js
           
