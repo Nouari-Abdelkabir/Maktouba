@@ -28,16 +28,19 @@ jobs:
       - name: تجميع ملفات الموقع وتغليفها عبر Capacitor
         run: |
           mkdir -p www
-          cp -r index.html style.css compare.css script.js quran.js rules.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader Mobile www/           
+          for item in index.html style.css compare.css script.js quran.js rules.json manifest.json icon*.png favicon.ico Data font covers image Assanid al-usul compare listen stats tahrirat features Reader Mobile; do
+            [ -e "$item" ] && cp -r "$item" www/
+          done
+
           # حذف sw.js من النسخة الكاملة حتى لا يحتفظ بالتصميم القديم
-          rm -f www/sw.js
-          
+          rm -f www/sw.js www/Mobile/sw.js
+
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          
+
           npx cap init "مصاحف الأصول" "io.github.nouari.maktouba" --web-dir=www
           npx cap add android
-          
+
           # استبدال أيقونات الأندرويد الافتراضية بأيقونة التطبيق مباشرة
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           for dir in android/app/src/main/res/mipmap-*; do
@@ -45,11 +48,11 @@ jobs:
             cp icon-512.png "$dir/ic_launcher_round.png"
             cp icon-512.png "$dir/ic_launcher_foreground.png"
           done
-          
+
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
-          
+
           cp app/build/outputs/apk/debug/app-debug.apk app/build/outputs/apk/debug/Massahif_Alossol.apk
 
       - name: حذف الملف القديم من الإصدار الثابت لضمان استبداله
