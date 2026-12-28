@@ -1553,10 +1553,11 @@ closeSheets();
                 if (!e.changedTouches || !e.changedTouches[0]) return;
                 const diff = e.changedTouches[0].screenX - touchStartX;
                 if (Math.abs(diff) > 55) {
-                    if (diff > 0) goToPage(state.currentPage - 1);
-                    else goToPage(state.currentPage + 1);
+                    if (diff > 0) goToPage(state.currentPage + 1); // السحب من اليسار لليمين = الصفحة التالية
+                    else goToPage(state.currentPage - 1);           // السحب من اليمين لليسار = الصفحة السابقة
                 }
             });
+
         }
     }
 
