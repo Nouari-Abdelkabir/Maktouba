@@ -6,7 +6,7 @@
     <title>مصاحف مكتوبة | النسخة العصرية</title>
     <link rel="icon" href="favicon.ico">
     <link rel="manifest" href="manifest.json">
-    <link rel="stylesheet" href="app.css?v=1798468825">
+    <link rel="stylesheet" href="app.css">
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0F766E">
     <link rel="apple-touch-icon" href="../image/icon-192.png">
@@ -20,17 +20,21 @@
 
 
     <script>
-        (function () {
-            const BREAKPOINT = 768;
-            function checkViewport() {
-                if (window.innerWidth > BREAKPOINT) {
-                    window.location.replace('../index.html');
-                }
+    (function () {
+        function checkViewport() {
+            // لا تغادر واجهة الهاتف أبداً أثناء وضع المقارنة
+            if (document.body && document.body.classList.contains('compare-active')) return;
+
+            // الهاتف المقلوب أفقياً يكون ارتفاعه صغيراً (<= 520px) أو عرضه صغيراً (<= 768px)
+            const isMobileOrRotated = window.innerWidth <= 768 || window.innerHeight <= 520;
+            if (!isMobileOrRotated) {
+                window.location.replace('../index.html');
             }
-            checkViewport();
-            window.addEventListener('resize', checkViewport);
-        })();
-    </script>
+        }
+        checkViewport();
+        window.addEventListener('resize', checkViewport);
+    })();
+</script>
 </head>
 <body class="theme-paper">
 
@@ -219,7 +223,7 @@
         </div>
     </section>
 
-    <script src="app.js?v=1798468825"></script>
+    <script src="app.js"></script>
 
 
     <!-- نافذة البحث السريع في المصحف -->
