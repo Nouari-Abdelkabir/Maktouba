@@ -216,7 +216,7 @@ body.theme-dark .ayah-number,
 
 .bismillah-line {
     text-align: center;
-    font-size: calc(var(--quran-font-size) * 1.06);
+    font-size: calc(var(--quran-font-size) * 1);
     font-weight: bold;
     margin: 6px 0;
 }
