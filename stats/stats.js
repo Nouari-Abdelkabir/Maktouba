@@ -99,59 +99,45 @@ const colorNames = {
 // ==================== دوال تحليل البيانات ====================
 
 function extractDataFromText(text) {
-    let results = [];
-    let cleanText = text.replace(/const\s+quranData\s*=\s*/, '');
-    cleanText = cleanText.replace(/export\s+default\s+/, '');
-    cleanText = cleanText.trim();
-    
-    if (!cleanText.startsWith('[')) {
-        let startIndex = cleanText.indexOf('[');
-        let endIndex = cleanText.lastIndexOf(']');
-        if (startIndex !== -1 && endIndex !== -1) {
-            cleanText = cleanText.substring(startIndex, endIndex + 1);
-        }
-    }
-    
+    // 1. محاولة التنفيذ المباشر عبر Function (أدق وأسرع من eval ويقرأ كل الملف كما هو)
     try {
-        let data = eval(cleanText);
-        if (Array.isArray(data)) {
-            return data;
+        const fn = new Function(text + '\n; return typeof quranData !== "undefined" ? quranData : null;');
+        const parsed = fn();
+        if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
         }
-    } catch(e) {}
-    
-    // طريقة يدوية
+    } catch (e) {
+        console.warn('تعذر التنفيذ المباشر، الانتقال للاستخراج الذكي:', e);
+    }
+
+    // 2. استخراج احتياطي دقيق لكل كائن دون أن ينقطع عند علامات الاقتباس الداخلية
+    let results = [];
     let lines = text.split('\n');
     for (let line of lines) {
         line = line.trim();
-        if (line.startsWith('{') || (line.startsWith('},') && !line.startsWith('const'))) {
-            let cleanLine = line.replace(/},?$/, '}').trim();
-            
-            let suraMatch = cleanLine.match(/sura\s*:\s*(\d+)/);
-            let nameMatch = cleanLine.match(/name\s*:\s*['"]([^'"]+)['"]/);
-            let ayahMatch = cleanLine.match(/ayah\s*:\s*(\d+)/);
-            let pageMatch = cleanLine.match(/page\s*:\s*(\d+)/);
-            let textMatch = cleanLine.match(/text\s*:\s*['"](.+?)['"]\s*,?\s*\}/);
-            
-            if (!textMatch) {
-                textMatch = cleanLine.match(/text\s*:\s*['"](.+)$/);
-                if (textMatch) {
-                    textMatch[1] = textMatch[1].replace(/['"]\s*},?\s*$/, '');
-                }
-            }
-            
-            if (suraMatch && nameMatch && ayahMatch && pageMatch && textMatch) {
-                results.push({
-                    sura: parseInt(suraMatch[1]),
-                    name: nameMatch[1].trim(),
-                    ayah: parseInt(ayahMatch[1]),
-                    page: parseInt(pageMatch[1]),
-                    text: textMatch[1]
-                });
-            }
+        if (!line.startsWith('{')) continue;
+
+        let suraMatch = line.match(/sura\s*:\s*(\d+)/);
+        let nameMatch = line.match(/name\s*:\s*(['"])(.*?)\1/);
+        let ayahMatch = line.match(/ayah\s*:\s*(\d+)/);
+        let pageMatch = line.match(/page\s*:\s*(\d+)/);
+
+        // استخراج حقل text من أول علامة اقتباس بعد text: إلى آخر علامة اقتباس قبل }
+        let textMatch = line.match(/text\s*:\s*(['"])([\s\S]*)\1\s*,?\s*\}\s*,?$/);
+
+        if (suraMatch && nameMatch && ayahMatch && pageMatch && textMatch) {
+            results.push({
+                sura: parseInt(suraMatch[1], 10),
+                name: nameMatch[2].trim(),
+                ayah: parseInt(ayahMatch[1], 10),
+                page: parseInt(pageMatch[1], 10),
+                text: textMatch[2]
+            });
         }
     }
     return results;
 }
+
 
 function buildPagesArray(data) {
     let pages = new Map();
@@ -167,6 +153,7 @@ function buildPagesArray(data) {
 function extractColoredWordsWithColors(text) {
     let words = [];
     let spanPattern = /<span\s+class=['"]([^'"]+)['"]>([^<]*)<\/span>/g;
+
     let match;
     let lastIndex = 0;
     let plainText = '';
@@ -246,8 +233,22 @@ function extractColoredWordsWithColors(text) {
         });
     }
     
+    // دمج الجزء الأول غير الملون (أَرَ / ءَا / أَ) فقط إذا تبعه مباشرة مقطع يبدأ بعلامة التسهيل (ٰ۬)
+    const cleanTokens = plainText.split(/\s+/).filter(Boolean);
+    words.forEach(w => {
+        const startsWithTasheel = /^[\u0670\u06EC\u06DF\u06E0]/.test(w.word);
+        if (startsWithTasheel) {
+            const idx = cleanTokens.indexOf(w.word);
+            if (idx > 0 && /^(أَرَ|ءَا|ءَآ|أَ)$/.test(cleanTokens[idx - 1])) {
+                w.word = cleanTokens[idx - 1] + ' ' + w.word;
+                w.wordHtml = cleanTokens[idx - 1] + ' ' + w.wordHtml;
+            }
+        }
+    });
+
     return words;
 }
+
 
 // ==================== دمج الكلمات المتجاورة حسب القواعد (بدون حد أقصى) ====================
 
@@ -430,23 +431,24 @@ async function analyzeColoredWords(pagesData) {
     for (let page = 1; page <= totalPages; page++) {
         let ayahs = pagesData[page - 1];
         if (ayahs && ayahs.length > 0) {
-            let surahName = ayahs.find(a => a.ayah !== 0)?.name?.replace(/_/g, '') || '';
-            let suraNum = ayahs.find(a => a.ayah !== 0)?.sura || '';
-            
             for (let ayah of ayahs) {
                 if (ayah.text.includes("سُورَةُ")) continue;
-                
+
+                const currentSurahName = (ayah.name || '').replace(/_/g, '').trim();
+                const currentSuraNum = ayah.sura || '';
+                const currentPageNum = ayah.page || page;
+
                 let words = extractColoredWordsWithColors(ayah.text);
-                words = mergeAdjacentWords(words); // ← إضافة هذا السطر
-                
+                words = mergeAdjacentWords(words);
+
                 for (let word of words) {
                     if (word.colors && word.colors.length > 0) {
                         for (let color of word.colors) {
                             results.push({
-                                sura: surahName,
-                                suraNum: suraNum,
+                                sura: currentSurahName,
+                                suraNum: currentSuraNum,
                                 ayah: ayah.ayah,
-                                page: page,
+                                page: currentPageNum,
                                 word: word.word,
                                 wordHtml: word.wordHtml,
                                 coloredLetter: colorNames[color] || color,
@@ -457,6 +459,7 @@ async function analyzeColoredWords(pagesData) {
                 }
             }
         }
+
         
         let percent = (page / totalPages) * 100;
         if (progressBar) progressBar.style.width = percent + '%';
