@@ -1,0 +1,199 @@
+{
+  "surah_id": 32,
+  "mushaf_id": "mushaf_soosi",
+  "reciter_id": "soufi-soosi",
+  "reciter_code": "soufi/Rewayat-Assosi-A-n-Abi-Amr",
+  "reciter_name": "عبد الرشيد صوفي",
+  "audio_url": "https://server16.mp3quran.net/soufi/Rewayat-Assosi-A-n-Abi-Amr/032.mp3",
+  "audio_duration": 362.06,
+  "generated_at": "2026-12-01T14:23:22.366Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 3.14,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 3.14,
+      "end": 10.94,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 10.94,
+      "end": 15.61,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 15.61,
+      "end": 29.81,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 29.81,
+      "end": 50.25,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 50.25,
+      "end": 63.05,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 63.05,
+      "end": 68.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 68.92,
+      "end": 76.32,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 76.32,
+      "end": 85.3,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 85.3,
+      "end": 98.5,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 98.5,
+      "end": 112.34,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 112.34,
+      "end": 122.11,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 122.11,
+      "end": 137.79,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 13,
+      "start": 137.79,
+      "end": 155.27,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 14,
+      "start": 155.27,
+      "end": 169.08,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 15,
+      "start": 169.08,
+      "end": 182.24,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 16,
+      "start": 182.24,
+      "end": 195.35,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 17,
+      "start": 195.35,
+      "end": 208.36,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 18,
+      "start": 208.36,
+      "end": 217.3,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 19,
+      "start": 217.3,
+      "end": 227.33,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 20,
+      "start": 227.33,
+      "end": 246.51,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 21,
+      "start": 246.51,
+      "end": 256.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 22,
+      "start": 256.92,
+      "end": 270.24,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 23,
+      "start": 270.24,
+      "end": 286.12,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 24,
+      "start": 286.12,
+      "end": 297.64,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 25,
+      "start": 297.64,
+      "end": 306.66,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 26,
+      "start": 306.66,
+      "end": 321.55,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 27,
+      "start": 321.55,
+      "end": 337.86,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 28,
+      "start": 337.86,
+      "end": 344.71,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 29,
+      "start": 344.71,
+      "end": 353.08,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 30,
+      "start": 353.08,
+      "end": 362.06,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-01T14:23:22.366Z"
+}

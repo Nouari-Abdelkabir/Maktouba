@@ -1,0 +1,487 @@
+{
+  "surah_id": 22,
+  "mushaf_id": "mushaf_soosi",
+  "reciter_id": "soufi-soosi",
+  "reciter_code": "soufi/Rewayat-Assosi-A-n-Abi-Amr",
+  "reciter_name": "عبد الرشيد صوفي",
+  "audio_url": "https://server16.mp3quran.net/soufi/Rewayat-Assosi-A-n-Abi-Amr/022.mp3",
+  "audio_duration": 1355.08,
+  "generated_at": "2026-12-31T13:12:42.285Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 4.41,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 4.41,
+      "end": 14.75,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 14.75,
+      "end": 43.84,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 43.84,
+      "end": 54.71,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 54.71,
+      "end": 66.42,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 66.42,
+      "end": 154.87,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 154.87,
+      "end": 168.98,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 168.98,
+      "end": 178.89,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 178.89,
+      "end": 189.75,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 189.75,
+      "end": 203.98,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 203.98,
+      "end": 210.84,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 210.84,
+      "end": 235.16,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 235.16,
+      "end": 246.44,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 13,
+      "start": 246.44,
+      "end": 256.54,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 14,
+      "start": 256.54,
+      "end": 273.52,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 15,
+      "start": 273.52,
+      "end": 295.23,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 16,
+      "start": 295.23,
+      "end": 306.76,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 17,
+      "start": 306.76,
+      "end": 328.58,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 18,
+      "start": 328.58,
+      "end": 367.21,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 19,
+      "start": 367.21,
+      "end": 384.65,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 20,
+      "start": 384.65,
+      "end": 390.76,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 21,
+      "start": 390.76,
+      "end": 395.6,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 22,
+      "start": 395.6,
+      "end": 403.65,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 23,
+      "start": 403.65,
+      "end": 435.37,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 24,
+      "start": 435.37,
+      "end": 451.77,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 25,
+      "start": 451.77,
+      "end": 468.81,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 26,
+      "start": 468.81,
+      "end": 487.91,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 27,
+      "start": 487.91,
+      "end": 501.05,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 28,
+      "start": 501.05,
+      "end": 521.66,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 29,
+      "start": 521.66,
+      "end": 531.72,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 30,
+      "start": 531.72,
+      "end": 552.33,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 31,
+      "start": 552.33,
+      "end": 573.73,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 32,
+      "start": 573.73,
+      "end": 584.83,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 33,
+      "start": 584.83,
+      "end": 597.62,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 34,
+      "start": 597.62,
+      "end": 618.04,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 35,
+      "start": 618.04,
+      "end": 635.15,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 36,
+      "start": 635.15,
+      "end": 662.3,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 37,
+      "start": 662.3,
+      "end": 687.74,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 38,
+      "start": 687.74,
+      "end": 700.11,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 39,
+      "start": 700.11,
+      "end": 711,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 40,
+      "start": 711,
+      "end": 748.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 41,
+      "start": 748.92,
+      "end": 766.18,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 42,
+      "start": 766.18,
+      "end": 776.72,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 43,
+      "start": 776.72,
+      "end": 781,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 44,
+      "start": 781,
+      "end": 794.95,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 45,
+      "start": 794.95,
+      "end": 812.59,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 46,
+      "start": 812.59,
+      "end": 833.73,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 47,
+      "start": 833.73,
+      "end": 850.19,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 48,
+      "start": 850.19,
+      "end": 861.74,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 49,
+      "start": 861.74,
+      "end": 869.77,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 50,
+      "start": 869.77,
+      "end": 879.91,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 51,
+      "start": 879.91,
+      "end": 888.48,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 52,
+      "start": 888.48,
+      "end": 913.02,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 53,
+      "start": 913.02,
+      "end": 930.78,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 54,
+      "start": 930.78,
+      "end": 949.77,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 55,
+      "start": 949.77,
+      "end": 962.94,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 56,
+      "start": 962.94,
+      "end": 976.95,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 57,
+      "start": 976.95,
+      "end": 987.47,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 58,
+      "start": 987.47,
+      "end": 1004.5,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 59,
+      "start": 1004.5,
+      "end": 1014.82,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 60,
+      "start": 1014.82,
+      "end": 1030.85,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 61,
+      "start": 1030.85,
+      "end": 1044.7,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 62,
+      "start": 1044.7,
+      "end": 1060.86,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 63,
+      "start": 1060.86,
+      "end": 1078.32,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 64,
+      "start": 1078.32,
+      "end": 1088.96,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 65,
+      "start": 1088.96,
+      "end": 1111.79,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 66,
+      "start": 1111.79,
+      "end": 1123.82,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 67,
+      "start": 1123.82,
+      "end": 1145.3,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 68,
+      "start": 1145.3,
+      "end": 1153.38,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 69,
+      "start": 1153.38,
+      "end": 1162.13,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 70,
+      "start": 1162.13,
+      "end": 1181.45,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 71,
+      "start": 1181.45,
+      "end": 1197.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 72,
+      "start": 1197.92,
+      "end": 1231.48,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 73,
+      "start": 1231.48,
+      "end": 1261.94,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 74,
+      "start": 1261.94,
+      "end": 1271.06,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 75,
+      "start": 1271.06,
+      "end": 1286.24,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 76,
+      "start": 1286.24,
+      "end": 1296.47,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 77,
+      "start": 1296.47,
+      "end": 1308.53,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 78,
+      "start": 1308.53,
+      "end": 1355.08,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-31T13:12:42.285Z"
+}
