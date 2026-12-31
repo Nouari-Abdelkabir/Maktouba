@@ -322,7 +322,7 @@ async function loadBackgroundImages() {
     backgroundInterval = setInterval(() => {
         currentIndex = (currentIndex + 1) % validImages.length;
         document.body.style.backgroundImage = `url('${validImages[currentIndex]}')`;
-    }, 10000);
+    }, 60000);
     
     console.log(`✅ تم تفعيل خلفيات ${isMobile ? '📱 الهاتف' : '🖥️ الحاسوب'} (${validImages.length} صورة)`);
 }
