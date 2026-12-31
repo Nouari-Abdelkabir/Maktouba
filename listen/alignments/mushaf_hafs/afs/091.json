@@ -1,0 +1,109 @@
+{
+  "surah_id": 91,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/091.mp3",
+  "audio_duration": 84.43,
+  "generated_at": "2026-12-31T08:27:20.855Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.23,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.23,
+      "end": 10.59,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 10.59,
+      "end": 14.41,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 14.41,
+      "end": 19.28,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 19.28,
+      "end": 22.93,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 22.93,
+      "end": 28.08,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 28.08,
+      "end": 31.58,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 31.58,
+      "end": 36.44,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 36.44,
+      "end": 41.62,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 41.62,
+      "end": 46.15,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 46.15,
+      "end": 50.59,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 50.59,
+      "end": 54.99,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 54.99,
+      "end": 58.74,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 13,
+      "start": 58.74,
+      "end": 66.64,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 14,
+      "start": 66.64,
+      "end": 78.49,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 15,
+      "start": 78.49,
+      "end": 84.43,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-31T08:27:20.855Z"
+}

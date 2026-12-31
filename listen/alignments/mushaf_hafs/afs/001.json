@@ -6,7 +6,7 @@
   "reciter_name": "مشاري راشد العفاسي",
   "audio_url": "https://server8.mp3quran.net/afs/001.mp3",
   "audio_duration": 51.93,
-  "generated_at": "2026-10-10T23:43:14.594Z",
+  "generated_at": "2026-12-30T14:36:50.844Z",
   "ayahs": [
     {
       "ayah_number": 1,
@@ -51,5 +51,5 @@
       "manually_verified": true
     }
   ],
-  "updated_at": "2026-10-10T23:43:14.594Z"
+  "updated_at": "2026-12-30T14:36:50.844Z"
 }

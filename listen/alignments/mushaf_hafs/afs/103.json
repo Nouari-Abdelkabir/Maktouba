@@ -1,0 +1,37 @@
+{
+  "surah_id": 103,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/103.mp3",
+  "audio_duration": 27.43,
+  "generated_at": "2026-12-30T19:04:01.396Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 6.73,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 6.73,
+      "end": 8.78,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 8.78,
+      "end": 14.71,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 14.71,
+      "end": 27.43,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T19:04:01.396Z"
+}

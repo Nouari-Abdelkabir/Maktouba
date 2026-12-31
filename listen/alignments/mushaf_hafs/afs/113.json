@@ -1,0 +1,49 @@
+{
+  "surah_id": 113,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/113.mp3",
+  "audio_duration": 33.07,
+  "generated_at": "2026-12-30T18:54:18.536Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.2,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.2,
+      "end": 10.74,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 10.74,
+      "end": 14.67,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 14.67,
+      "end": 19.98,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 19.98,
+      "end": 26.37,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 26.37,
+      "end": 33.07,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T18:54:18.536Z"
+}

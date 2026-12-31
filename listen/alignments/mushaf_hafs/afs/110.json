@@ -1,0 +1,37 @@
+{
+  "surah_id": 110,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/110.mp3",
+  "audio_duration": 34.95,
+  "generated_at": "2026-12-30T18:50:46.790Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.61,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.61,
+      "end": 14.81,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 14.81,
+      "end": 23.34,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 23.34,
+      "end": 34.95,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T18:50:46.802Z"
+}

@@ -1,0 +1,139 @@
+{
+  "surah_id": 90,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/090.mp3",
+  "audio_duration": 120.03,
+  "generated_at": "2026-12-31T08:29:52.764Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.69,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.69,
+      "end": 13.79,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 13.79,
+      "end": 19.61,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 19.61,
+      "end": 23.64,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 23.64,
+      "end": 29.09,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 29.09,
+      "end": 35.02,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 35.02,
+      "end": 40.53,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 40.53,
+      "end": 45.4,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 45.4,
+      "end": 51.47,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 51.47,
+      "end": 57.63,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 57.63,
+      "end": 63.88,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 63.88,
+      "end": 66.53,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 66.53,
+      "end": 71.9,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 13,
+      "start": 71.9,
+      "end": 73.93,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 14,
+      "start": 73.93,
+      "end": 80.4,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 15,
+      "start": 80.4,
+      "end": 84.03,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 16,
+      "start": 84.03,
+      "end": 88.76,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 17,
+      "start": 88.76,
+      "end": 100.82,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 18,
+      "start": 100.82,
+      "end": 105.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 19,
+      "start": 105.92,
+      "end": 113.22,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 20,
+      "start": 113.22,
+      "end": 120.03,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-31T08:29:52.764Z"
+}

@@ -1,0 +1,49 @@
+{
+  "surah_id": 111,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/111.mp3",
+  "audio_duration": 41.59,
+  "generated_at": "2026-12-30T18:47:08.594Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 6.77,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 6.77,
+      "end": 14.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 14.92,
+      "end": 22.04,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 22.04,
+      "end": 27.51,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 27.51,
+      "end": 33.47,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 33.47,
+      "end": 41.59,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T18:47:08.594Z"
+}

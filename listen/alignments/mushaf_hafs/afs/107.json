@@ -1,0 +1,61 @@
+{
+  "surah_id": 107,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/107.mp3",
+  "audio_duration": 57.57,
+  "generated_at": "2026-12-30T18:58:29.398Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 6.56,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 6.56,
+      "end": 13.57,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 13.57,
+      "end": 20.47,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 20.47,
+      "end": 27.99,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 27.99,
+      "end": 33.97,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 33.97,
+      "end": 42.09,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 42.09,
+      "end": 49.01,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 49.01,
+      "end": 57.57,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T18:58:29.398Z"
+}

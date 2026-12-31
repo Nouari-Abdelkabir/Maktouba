@@ -1,0 +1,67 @@
+{
+  "surah_id": 98,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/098.mp3",
+  "audio_duration": 126.46,
+  "generated_at": "2026-12-31T08:07:26.384Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.04,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.04,
+      "end": 20.51,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 20.51,
+      "end": 27.63,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 27.63,
+      "end": 32.12,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 32.12,
+      "end": 44.55,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 44.55,
+      "end": 66.45,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 66.45,
+      "end": 86.65,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 86.65,
+      "end": 97.98,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 97.98,
+      "end": 126.46,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-31T08:07:26.384Z"
+}

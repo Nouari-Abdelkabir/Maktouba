@@ -1,0 +1,49 @@
+{
+  "surah_id": 105,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/105.mp3",
+  "audio_duration": 48.72,
+  "generated_at": "2026-12-30T19:01:03.650Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.19,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.19,
+      "end": 15.38,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 15.38,
+      "end": 22.22,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 22.22,
+      "end": 29.09,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 29.09,
+      "end": 39.31,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 39.31,
+      "end": 48.72,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T19:01:03.650Z"
+}

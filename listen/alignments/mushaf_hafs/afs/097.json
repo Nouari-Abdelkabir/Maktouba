@@ -1,0 +1,49 @@
+{
+  "surah_id": 97,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/097.mp3",
+  "audio_duration": 45.17,
+  "generated_at": "2026-12-31T08:13:49.901Z",
+  "ayahs": [
+    {
+      "ayah_number": 1,
+      "start": 0,
+      "end": 6.52,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 6.52,
+      "end": 14.84,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 14.84,
+      "end": 20.88,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 20.88,
+      "end": 26.95,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 26.95,
+      "end": 38.85,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 38.85,
+      "end": 45.17,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-31T08:13:49.901Z"
+}

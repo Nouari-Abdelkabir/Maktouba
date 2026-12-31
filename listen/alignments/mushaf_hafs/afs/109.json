@@ -1,0 +1,55 @@
+{
+  "surah_id": 109,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/109.mp3",
+  "audio_duration": 54.28,
+  "generated_at": "2026-12-30T18:44:37.145Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 6.63,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 6.63,
+      "end": 14.66,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 14.66,
+      "end": 22.96,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 22.96,
+      "end": 31.49,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 31.49,
+      "end": 38.11,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 38.11,
+      "end": 47.3,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 47.3,
+      "end": 54.28,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T18:44:37.145Z"
+}

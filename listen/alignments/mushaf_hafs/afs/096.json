@@ -1,0 +1,133 @@
+{
+  "surah_id": 96,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/096.mp3",
+  "audio_duration": 95.14,
+  "generated_at": "2026-12-31T08:11:47.240Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 7.48,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 7.48,
+      "end": 11.61,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 11.61,
+      "end": 16.26,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 16.26,
+      "end": 20.33,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 20.33,
+      "end": 23.43,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 23.43,
+      "end": 28.8,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 28.8,
+      "end": 36.19,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 36.19,
+      "end": 39.35,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 39.35,
+      "end": 43.66,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 43.66,
+      "end": 47.48,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 47.48,
+      "end": 50.87,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 50.87,
+      "end": 55.57,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 55.57,
+      "end": 58.3,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 13,
+      "start": 58.3,
+      "end": 63.02,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 14,
+      "start": 63.02,
+      "end": 69.14,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 15,
+      "start": 69.14,
+      "end": 77.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 16,
+      "start": 77.92,
+      "end": 83.33,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 17,
+      "start": 83.33,
+      "end": 86.43,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 18,
+      "start": 86.43,
+      "end": 88.94,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 19,
+      "start": 88.94,
+      "end": 95.14,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-31T08:11:47.240Z"
+}

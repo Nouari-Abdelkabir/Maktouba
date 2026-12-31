@@ -1,0 +1,73 @@
+{
+  "surah_id": 104,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/104.mp3",
+  "audio_duration": 58.04,
+  "generated_at": "2026-12-30T19:02:07.000Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 8.43,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 8.43,
+      "end": 13.14,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 13.14,
+      "end": 18.14,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 18.14,
+      "end": 25.01,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 25.01,
+      "end": 32.12,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 32.12,
+      "end": 37.65,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 37.65,
+      "end": 41.44,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 41.44,
+      "end": 45.79,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 45.79,
+      "end": 52.04,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 52.04,
+      "end": 58.04,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2026-12-30T19:02:07.000Z"
+}
