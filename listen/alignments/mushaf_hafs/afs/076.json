@@ -1,0 +1,205 @@
+{
+  "surah_id": 76,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/076.mp3",
+  "audio_duration": 315.01,
+  "generated_at": "2027-01-01T10:27:40.534Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 5.4,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 5.4,
+      "end": 16.68,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 16.68,
+      "end": 30.05,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 30.05,
+      "end": 39.96,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 39.96,
+      "end": 50.01,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 50.01,
+      "end": 60.38,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 60.38,
+      "end": 68.31,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 68.31,
+      "end": 77.39,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 77.39,
+      "end": 87.03,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 87.03,
+      "end": 98.53,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 98.53,
+      "end": 107.17,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 107.17,
+      "end": 115.6,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 115.6,
+      "end": 122.42,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 13,
+      "start": 122.42,
+      "end": 133.84,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 14,
+      "start": 133.84,
+      "end": 141.05,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 15,
+      "start": 141.05,
+      "end": 152.85,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 16,
+      "start": 152.85,
+      "end": 159.94,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 17,
+      "start": 159.94,
+      "end": 167.42,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 18,
+      "start": 167.42,
+      "end": 173.21,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 19,
+      "start": 173.21,
+      "end": 185.23,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 20,
+      "start": 185.23,
+      "end": 192.75,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 21,
+      "start": 192.75,
+      "end": 210.36,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 22,
+      "start": 210.36,
+      "end": 222.03,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 23,
+      "start": 222.03,
+      "end": 228.79,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 24,
+      "start": 228.79,
+      "end": 236.09,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 25,
+      "start": 236.09,
+      "end": 240.96,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 26,
+      "start": 240.96,
+      "end": 247.49,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 27,
+      "start": 247.49,
+      "end": 262.27,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 28,
+      "start": 262.27,
+      "end": 275.46,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 29,
+      "start": 275.46,
+      "end": 286.26,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 30,
+      "start": 286.26,
+      "end": 301.7,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 31,
+      "start": 301.7,
+      "end": 315.01,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2027-01-01T10:27:40.534Z"
+}

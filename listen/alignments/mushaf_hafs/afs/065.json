@@ -1,0 +1,91 @@
+{
+  "surah_id": 65,
+  "mushaf_id": "mushaf_hafs",
+  "reciter_id": "afs",
+  "reciter_code": "afs",
+  "reciter_name": "مشاري راشد العفاسي",
+  "audio_url": "https://server8.mp3quran.net/afs/065.mp3",
+  "audio_duration": 361.14,
+  "generated_at": "2027-01-01T09:55:19.032Z",
+  "ayahs": [
+    {
+      "ayah_number": 0,
+      "start": 0,
+      "end": 5.27,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 1,
+      "start": 5.27,
+      "end": 58.66,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 2,
+      "start": 58.66,
+      "end": 91.57,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 3,
+      "start": 91.57,
+      "end": 110.12,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 4,
+      "start": 110.12,
+      "end": 143.94,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 5,
+      "start": 143.94,
+      "end": 159.92,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 6,
+      "start": 159.92,
+      "end": 207.11,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 7,
+      "start": 207.11,
+      "end": 237.05,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 8,
+      "start": 237.05,
+      "end": 259.27,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 9,
+      "start": 259.27,
+      "end": 266.6,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 10,
+      "start": 266.6,
+      "end": 284.91,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 11,
+      "start": 284.91,
+      "end": 331.36,
+      "manually_verified": true
+    },
+    {
+      "ayah_number": 12,
+      "start": 331.36,
+      "end": 361.14,
+      "manually_verified": true
+    }
+  ],
+  "updated_at": "2027-01-01T09:55:19.032Z"
+}
